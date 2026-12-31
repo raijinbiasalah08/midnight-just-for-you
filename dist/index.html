@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06133b">
+  <meta name="description" content="Find three glowing stars above our bench in Plaza de Bansud, Oriental Mindoro. A New Year’s surprise for 2027.">
+  <title>Midnight, Just for You · Plaza de Bansud 2027</title>
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="midnight.css"><link rel="stylesheet" href="globe.css"><link rel="stylesheet" href="surprises.css">
+  <script src="personalize.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="surprises.js" defer></script>
+  <script src="pairs.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="globe.js" defer></script>
+</head>
+<body>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="moon-gold" x2=".4" y2="1">
+        <stop stop-color="#fff7cc"/><stop offset="1" stop-color="#ffcd74"/>
+      </linearGradient>
+      <radialGradient id="star-light" cx=".46" cy=".38" r=".59">
+        <stop stop-color="#fffef2"/><stop offset=".42" stop-color="#fff5bd"/>
+        <stop offset=".77" stop-color="#ffda71"/><stop offset="1" stop-color="#ffac43"/>
+      </radialGradient>
+      <linearGradient id="star-rim" x1=".3" y1="0" x2=".8" y2=".95">
+        <stop stop-color="#fffed3"/><stop offset=".54" stop-color="#ffe792"/><stop offset="1" stop-color="#ffc453"/>
+      </linearGradient>
+      <path id="star-shape" d="M55.9 14.2Q60 4.5 64.6 14.6L77.5 42L107.2 46Q117.2 47.3 109.5 54.7L87.7 75.5L93.4 105.2Q95 114.8 86.3 110L59.6 95.1L33 109.6Q24.5 114.8 26.2 104.5L31.8 75.2L10 53.5Q3.4 46.9 12.5 45.7L42.5 41.7Z"/>
+      <symbol id="lucky-star" viewBox="0 0 120 120">
+        <use href="#star-shape" transform="translate(0 1.5)" fill="#ffae37" stroke="#fbaf3d" stroke-width="2"/>
+        <use href="#star-shape" fill="url(#star-light)" stroke="url(#star-rim)" stroke-width="2.5"/>
+        <path d="M15 49L44.8 44.2L57 18.5M89 103.6L82.9 74.1L105 53.5M32.3 99.7L36 76" stroke="#ffffdf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" opacity=".82" fill="none"/>
+        <path d="M33 106L59 91L82 103.1M67 27L76 46L97 48" stroke="#ffeb97" stroke-width="1.5" fill="none"/>
+        <g fill="#fffef1"><circle cx="74" cy="52" r="2"/><circle cx="78" cy="57" r="1.4"/><circle cx="46" cy="76" r="1.2"/><circle cx="54" cy="40" r="1.5"/></g>
+      </symbol>
+      <symbol id="doodle-heart" viewBox="0 0 38 36">
+        <path d="M18.3 31.5C13.7 24.3.7 14.8 4.3 7.7C7.6 1.1 15 7.8 17.1 15.1C19.7 6.5 31.1-1.6 33.3 6.4C35.5 14.7 24 25.4 18.3 31.5ZM16.3 28.4C12 22.9 5.3 16.3 5 11.5" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M11.9 4.4L6.3 9H3v6h3.3l5.6 4.6z"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+      <symbol id="hand" viewBox="0 0 26 26">
+        <path d="M8 13V6.8a1.85 1.85 0 0 1 3.7 0v5.5-1.6a1.8 1.8 0 0 1 3.6 0v1.5c.1-2.5 3.4-2.5 3.6.4v1.5c.8-2.6 3.7-1.4 3.7.5v2.6c0 4.5-2.8 7-7.3 7h-1.6c-2 0-3.9-.8-5.3-2.4L3.6 16a2 2 0 0 1 2.8-2.8L8 14.6Z"/>
+        <path d="M4 9.3A6.3 6.3 0 1 1 16 6.1"/>
+      </symbol>
+      <symbol id="flip" viewBox="0 0 24 24">
+        <path d="M6 5q0-1 1-1h10q1 0 1 1v4M6 15v4q0 1 1 1h10q1 0 1-1v-4M4 10c-5 2-1.3 5 7.6 5 8.4 0 13.7-2.5 8.4-5"/>
+        <path d="m7 12 3 3-3 2" />
+      </symbol>
+      <symbol id="burst" viewBox="0 0 24 24">
+        <path d="M11 21q0-7.5 5-10M7 22Q11 15 6 8M16 3v4m-6.4-1.5 3.1 3M23 6l-3.6 2.3M18.7 12l3.4 1.2M16.5 14l1 3.5M1 9.3 3 10M3.4 4.8 4.7 6M8 2l-.6 2.6M2.3 14l2-1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="world" id="world" data-view="sky">
+    <div class="scenery" aria-hidden="true">
+      <div class="haze"></div>
+      <div class="shade"></div>
+      <canvas id="dust"></canvas>
+      <div class="shooting"></div>
+      <canvas id="fireworks"></canvas>
+    </div>
+    <header class="toolbar">
+      <div id="score" aria-label="0 of 3 opened"><div class="score-stars" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#star-shape"/></svg><svg viewBox="0 0 120 120"><use href="#star-shape"/></svg><svg viewBox="0 0 120 120"><use href="#star-shape"/></svg></div><span id="tally">0 / 3</span></div>
+      <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Sound">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/><path id="mute" d="m16.5 9.5 5 5m0-5-5 5"/><path id="audible" d="M16 8.8a4.6 4.6 0 0 1 0 6.4M19 5.8a8.7 8.7 0 0 1 0 12.4"/></svg>
+        <span id="sound-label">Sound off</span>
+      </button>
+    </header>
+        <div class="star-map" role="group" aria-label="The two of us sitting together on a bench in Plaza de Bansud, Oriental Mindoro. Open the stars in any order. Use the left and right arrow keys to turn the globe.">
+          <canvas id="globe" aria-hidden="true"></canvas>
+          <div class="back-up" aria-hidden="true"></div>
+          <svg class="constellation" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <path pathLength="1" d="M254 103 315 62 406 75 500 52 612 84 683 61 746 103"/>
+            
+          </svg>
+          <button class="star" type="button" data-story="memory" aria-label="Open the left star, our photo hidden in stardust">
+            <span class="twinkle"><svg aria-hidden="true"><use href="#lucky-star"/></svg></span>
+          </button>
+          <button class="star" type="button" data-story="joke" aria-label="Open the middle star, our bench at the plaza">
+            <span class="twinkle"><svg aria-hidden="true"><use href="#lucky-star"/></svg></span>
+          </button>
+          <button class="star" type="button" data-story="wish" aria-label="Open the right star, a matching game">
+            <span class="twinkle"><svg aria-hidden="true"><use href="#lucky-star"/></svg></span>
+          </button>
+        </div>
+    <main>
+      <section id="sky" class="screen" aria-labelledby="title">
+        <div class="greeting">
+          <h1 id="title" tabindex="-1">Midnight, <span>Just for You</span></h1>
+          <p class="handwritten"><span id="hello"></span> <svg class="love-mark" aria-hidden="true"><use href="#doodle-heart"/></svg></p>
+        </div>
+        <div class="guide">
+          <div class="hint" id="hint"><svg class="icon" aria-hidden="true"><use href="#hand"/></svg><span id="tip">Tap a star to begin</span></div>
+          <button type="button" id="midnight" class="primary" hidden>Meet me at midnight</button>
+        </div>
+        <div class="orbit-hint" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 28 24"><path d="M19 7c4 1 7 3 7 5 0 3-6 5-12 5s-12-2-12-5c0-2 3-4 7-5"/><path d="M11 14l3 3-3 3"/><path d="M14 3v7"/></svg>Drag to turn</div>
+      </section>
+
+      <section id="memory" class="screen story reveal-story" aria-labelledby="memory-title" hidden>
+        <p class="kicker">A little memory</p>
+        <h2 tabindex="-1" id="memory-title">Look at us</h2>
+        <p class="instruction" id="frost-tip">Brush away the stardust to see our photo.</p>
+        <div id="window" class="frosted">
+          <div id="secret-page" aria-hidden="true">
+            <img id="snapshot" hidden draggable="false" alt="">
+            <svg aria-hidden="true" class="love-mark"><use href="#doodle-heart"/></svg>
+            <p class="handwritten" id="secret"></p>
+          </div>
+          <canvas id="frost" role="presentation"></canvas>
+        </div>
+        <button type="button" class="primary" id="melt"><svg class="icon" aria-hidden="true"><use href="#hand"/></svg>Reveal photo</button>
+        <button type="button" class="return simple">Back to the sky</button>
+      </section>
+
+      <section id="joke" class="screen story bench-story" aria-labelledby="joke-title" hidden>
+        <p class="kicker">Plaza de Bansud · Oriental Mindoro</p>
+        <h2 id="joke-title" tabindex="-1">A little closer</h2>
+        <p class="instruction" id="bench-hint">Send three hearts to scoot us closer.</p>
+        <div id="ice" aria-hidden="true">
+          <div class="floater"></div>
+          <div id="birds"></div>
+          <canvas id="rink"></canvas>
+          <span id="blush"><svg viewBox="0 0 40 36"><path d="M20 34C-17 10 7-9 20 7C33-9 57 10 20 34Z" fill="#ff738e"/><ellipse cx="10" cy="9" rx="4" ry="2" fill="#ffd1c7" transform="rotate(-36 10 9)"/></svg></span>
+        </div>
+        <div id="hearts" aria-hidden="true"></div>
+        <button type="button" id="send-heart" class="primary"><svg viewBox="0 0 40 36" aria-hidden="true" width="22" height="22"><path d="M20 34C-17 10 7-9 20 7C33-9 57 10 20 34Z" fill="#c82e56"/></svg><span>Send a heart</span></button>
+        <p id="kiss" class="handwritten" role="status" hidden></p>
+        <button type="button" class="return simple">Back to the sky</button>
+      </section>
+
+      <section id="wish" class="screen story pairs-story" aria-labelledby="wish-title" hidden>
+        <p id="wish-label" class="kicker">A game for two</p>
+        <h2 id="wish-title" tabindex="-1">Perfect pairs</h2>
+        <div id="pairs">
+          <p class="instruction" id="match-tip">Find all three pairs to light up this star.</p>
+          <div id="deck" role="group" aria-label="Six matching cards" aria-describedby="match-tip"></div>
+          <div id="pair-progress"><span id="pair-pips" aria-hidden="true"></span><span id="pair-count">0 of 3 pairs</span></div>
+          <p id="pair-comment" aria-live="polite" aria-atomic="true">Tap two cards to turn them over.</p>
+        </div>
+        <button type="button" class="return simple">Back to the sky</button>
+      </section>
+
+
+      <section class="screen story" id="countdown" hidden>
+        <h2 id="count" tabindex="-1" role="timer" aria-live="assertive" aria-atomic="true">3</h2>
+      </section>
+
+      <section id="celebration" class="screen" aria-labelledby="happy" hidden>
+        <div id="watch" role="img" aria-label="The two of us side by side on our bench at Plaza de Bansud, watching pink and gold fireworks over the water.">
+          <canvas id="viewpoint" aria-hidden="true"></canvas>
+        </div>
+        <div class="midnight-message">
+        <h2 tabindex="-1" id="happy"></h2>
+        <button type="button" id="envelope" hidden>
+          <svg viewBox="0 0 340 244" aria-hidden="true">
+            <defs>
+              <linearGradient id="base" x1="0" x2=".65" y1="0" y2=".98">
+                <stop stop-color="#ebbc94"/><stop offset=".5" stop-color="#fff3d5"/><stop offset="1" stop-color="#ffd9b4"/>
+              </linearGradient>
+              <linearGradient id="flap" x1=".3" x2=".6" y1="0" y2="1">
+                <stop stop-color="#fff9e2"/><stop offset="1" stop-color="#ffe6cb"/>
+              </linearGradient>
+              <radialGradient id="wax" cx=".34" cy=".18" r=".9">
+                <stop stop-color="#ff938d"/><stop offset=".6" stop-color="#dd495d"/><stop offset="1" stop-color="#9e233c"/>
+              </radialGradient>
+            </defs>
+            <rect x="11" y="28" width="318" height="200" rx="7" fill="url(#base)"/>
+            <path d="M13 224 155 114 Q171 102 185 114L327 224" fill="url(#flap)" stroke="#d8a67e" stroke-width="2"/>
+            <path d="M12 35 153 151 Q170 162 187 151L328 35" fill="#a1745b" opacity=".25"/>
+            <path d="M12 34Q13 28 20 28H320Q327 28 328 34L186 142Q170 154 154 142Z" fill="url(#flap)" stroke="#ffefd3" stroke-width="1.6"/>
+            <path d="M23 34 157 135Q170 146 183 135L317 34" fill="none" stroke="#ce9570" stroke-dasharray="4 4"/>
+            <g transform="translate(170,137) rotate(-7)">
+              <circle cy="4" r="32" fill="#79412c" opacity=".32"/>
+              <path d="M0-33C15-33 16-28 24-23S34-11 34 0C33 9 30 22 20 26S8 35-2 34C-17 33-33 21-33 4S-32-21-22-27Q-10-34 0-33" fill="url(#wax)"/>
+              <circle r="26" stroke="#ffaf9d" stroke-opacity=".67" stroke-width="2" fill="#c84056"/>
+              <circle cy="1" r="23" stroke="#872338" stroke-width="1.5" fill="url(#wax)" opacity=".8"/>
+              <path d="M0 15C-32-7-7-22 0-8C9-22 31-7 0 15" fill="#ffb5a3" stroke="#ac3145" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <span id="letter-label">Open my letter</span>
+        </button>
+        <button id="watch-again" type="button" class="simple" hidden><svg class="icon" aria-hidden="true"><use href="#burst"/></svg>Watch again</button>
+        </div>
+      </section>
+
+      <section id="letter" class="screen story" aria-labelledby="letter-title" hidden>
+        <h2 id="letter-title" tabindex="-1" class="sr">My letter to you</h2>
+        <article class="note handwritten">
+          <p id="letter-body"></p>
+          <p id="signature"></p>
+          <svg class="love-mark" aria-hidden="true"><use href="#doodle-heart"/></svg>
+        </article>
+        <div class="final-actions">
+          <button class="primary" id="replay" type="button"><svg class="icon" aria-hidden="true"><use href="#burst"/></svg>Replay fireworks</button>
+          <button class="simple" type="button" id="reset">Start over</button>
+        </div>
+      </section>
+    </main>
+    <div id="status" role="status" aria-atomic="true" class="sr"></div>
+    <noscript>Turn on JavaScript to open the three stars.</noscript>
+  </div>
+
+</body>
+</html>

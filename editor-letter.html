@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalize · Midnight · Plaza de Bansud</title>
+<link rel="icon" href="assets/star.svg">
+<style>
+/*FONTS*/
+*{box-sizing:border-box}
+body{margin:0;background:#071434;color:#fcf3dd;font:500 1rem/1.5 "DM Sans",Arial,sans-serif}
+[hidden]{display:none!important}
+main{display:grid;gap:clamp(2rem,7vw,6rem);grid-template-columns:minmax(0,1fr) minmax(325px,390px);max-width:72rem;margin:auto;padding:0 clamp(1.3rem,4vw,3.5rem) 2rem}
+form{min-width:0}
+header{padding:2.75rem 0 .3rem}
+header img{width:1.3rem;height:auto;vertical-align:middle;margin-right:.5rem}
+h1,h2{font:400 2rem/1.06 "DM Serif",Georgia,serif;margin:0 0 1rem;letter-spacing:-.02em}
+h1{font-size:clamp(2.55rem,5.5vw,4.3rem);margin:.7rem 0}
+p{margin:.5rem 0 1.1rem;color:#cbd6f0}
+header span{color:#ffdd98;font-size:.88rem;letter-spacing:.13em;text-transform:uppercase}
+section{border-top:1px solid #3c4c70;margin-top:1.8rem;padding-top:1.7rem}
+label{display:block;margin-top:1rem}
+input,textarea,button{font:inherit;border-radius:.72rem;min-height:46px}
+input,textarea{display:block;width:100%;margin-top:.36rem;padding:.75rem .88rem;color:#101e43;background:#fffbef;border:1px solid transparent}
+textarea{resize:vertical;line-height:1.45;min-height:5.5rem}
+button,.pick{border:1px solid #a3b5dc7a;background:#142954;color:#fff5d2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:.68rem 1.14rem;border-radius:3rem;margin:0}
+button:hover,.pick:hover{background:#274679}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.pick:focus-within{outline:3px solid #ffb9cb;outline-offset:3px}
+button:disabled{opacity:.7;cursor:wait}
+.gold{background:#ffdc96;color:#142044;font-weight:700}
+.gold:hover{background:#fff0b9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+small,.feedback{font-size:.91rem;line-height:1.45;color:#bdceef}
+.pick{position:relative;overflow:hidden;font-size:.93rem}
+.pick input{position:absolute;opacity:0;inset:0;margin:0;height:100%;cursor:pointer}
+fieldset{margin:1.6rem 0 0;border:1px solid #41557d;border-radius:1rem;padding:.15rem 1rem 1.2rem}
+legend{color:#ffd785;padding:0 .45rem}
+#photo-row{display:flex;align-items:center;gap:1.2rem}
+#thumbnail{width:28%;aspect-ratio:4/5;object-fit:contain;background:#fff8e9;border:6px solid #fff8e9;border-bottom-width:15px;rotate:-2deg}
+#photo-row button{margin-top:.58rem}
+.actions{position:sticky;bottom:0;background:linear-gradient(transparent,#071434 17%);padding:1.8rem 0 1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.actions button{flex:1 1 auto}
+#message{width:100%;margin:0;color:#ffe6a2;min-height:1.35rem}
+aside{height:100vh;height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:1.6rem;gap:1rem}
+aside p{margin:0;text-align:center}
+iframe{width:100%;height:min(844px,calc(100dvh - 8rem));border:1px solid #526185;border-radius:1.75rem;box-shadow:0 1.6rem 4rem #0005;background:#0b1844}
+#close{display:none}
+@media(max-width:850px){
+ main{display:block;max-width:39rem}
+ header{padding-top:1.55rem}
+ aside{display:none}
+ aside.present{display:flex;position:fixed;inset:0;background:#06102a;z-index:3;padding:.5rem;gap:.6rem}
+ #close{display:block;flex-shrink:0}
+ aside p{display:none}
+ iframe{max-width:30rem;height:100%;border-radius:1rem}
+ .actions{gap:.5rem;padding-bottom:.6rem}
+ .actions button{font-size:.95rem;padding:.66rem .8rem}
+}
+@media(max-width:470px){.pair{display:block}.actions button{font-size:.91rem}}
+</style>
+</head>
+<body>
+<main>
+<form id="details" autocomplete="off">
+  <header>
+    <span><img src="assets/star.svg" alt="">Midnight · Plaza de Bansud</span>
+    <h1>Your night at the plaza</h1>
+    <p>Replace the examples, preview the surprise, then save her copy. Your words and photo stay in this browser until you download the file.</p>
+    <label class="pick">Edit a saved copy<input type="file" id="load" accept=".html,text/html" aria-label="Edit a saved copy"></label>
+  </header>
+  <section>
+    <h2>The two of you</h2>
+    <div class="pair">
+      <label>Envelope name (optional)<input data-field="herName"></label>
+      <label>Your name<input data-field="myName" required></label>
+    </div>
+    <label>Her nickname<input data-field="nickname" required></label>
+    <small>Used in the opening line and the New Year’s greeting.</small>
+  </section>
+  <section>
+    <h2>The photo reveal</h2>
+    <div id="photo-row">
+      <img id="thumbnail" src="assets/still.webp" alt="Photo preview">
+      <div>
+        <label class="pick">Choose a photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose a photo"></label>
+        <button id="remove" type="button" hidden>Remove photo</button>
+      </div>
+    </div>
+    <p class="feedback" id="photo-help">Without a photo, the first star reveals your backup note.</p>
+    <label id="alt-field" hidden>Describe the photo for a screen reader<input data-field="photoDescription"></label>
+    <label>Backup note if the photo is missing<textarea data-field="secret" rows="3" required></textarea></label>
+  </section>
+  <section>
+    <h2>Our bench at the plaza</h2>
+    <label>What she reads after she sends three hearts<textarea data-field="kiss" rows="3" required></textarea></label>
+  </section>
+  <section>
+    <h2>Your love letter</h2>
+    <label>What do you want to tell her?<textarea data-field="letter" rows="9" required></textarea></label>
+    <label>Sign-off<input data-field="signOff"></label>
+    <small>Your name follows the sign-off on the same line.</small>
+    <p>The downloaded HTML file contains the entire game. Open it in a browser to play offline. To revise it, use “Edit a saved copy” above. Saving a file leaves the hosted version unchanged.</p>
+  </section>
+  <div class="actions">
+    <button type="button" id="preview">Preview</button>
+    <button type="submit" id="download" class="gold">Save her copy</button>
+    <p id="message" class="feedback" role="status"></p>
+  </div>
+</form>
+<aside id="viewer">
+  <button type="button" id="close">Back to editing</button>
+  <div id="screen-slot" hidden></div>
+  <p class="feedback">Turn the plaza or tap a star. Press Preview to restart with your latest edits.</p>
+</aside>
+</main>
+<script>
+const example=/*STORY*/;
+const template=/*GAME*/;
+const el=id=>document.getElementById(id);
+const form=el('details');
+const photo=el('photo');
+const thumbnail=el('thumbnail');
+const illustration=thumbnail.getAttribute("src");
+const fields=Array.from(form.querySelectorAll('[data-field]'));
+const small=matchMedia("(max-width:850px)");
+let data;
+function fieldTarget(obj,field){
+  const path=field.dataset.field.split(".");
+  const leaf=path.pop();
+  return [path.reduce((part,key)=>part[key],obj),leaf];
+}
+function loadDetails(values){
+  const next=fields.map(field=>{
+    const [part,key]=fieldTarget(values,field);
+    if(typeof part[key]!=="string")throw new Error("Incomplete details");
+    return part[key];
+  });
+  if(typeof values.photo!=="string" || (values.photo&&!/^data:image\/(jpeg|png|webp|avif);base64,[a-z0-9+/=]+$/i.test(values.photo)))throw new Error("Unknown photo");
+  data=JSON.parse(JSON.stringify(example));
+  fields.forEach((field,i)=>field.value=next[i]);
+  setPhoto(values.photo);
+}
+function setPhoto(src){
+  data.photo=src;
+  photo.value="";
+  el("alt-field").hidden=el("remove").hidden=!src;
+  thumbnail.src=src||illustration;
+  el("photo-help").textContent=src?"The first star reveals the whole photo, framed in cream.":"Without a photo, the first star reveals your backup note.";
+}
+function game(){
+  for(const field of fields){
+    const [part,key]=fieldTarget(data,field);
+    part[key]=field.value.trim();
+  }
+  const settings=JSON.stringify(data,null,2).replaceAll("<","\\u003c");
+  return template.replace("/*YOUR_STORY*/",()=>settings);
+}
+function tell(message){el("message").textContent=message}
+function preview(){
+  if(small.matches&&!el("viewer").classList.contains("present"))return;
+  const next=document.createElement("iframe");
+  next.title="Preview of her surprise";
+  next.setAttribute("sandbox","allow-scripts allow-downloads");
+  next.srcdoc=game();
+  document.querySelector("#viewer iframe")?.remove();
+  el("screen-slot").after(next);
+}
+function showPreview(){
+  if(!form.reportValidity())return;
+  if(small.matches){
+    el("viewer").classList.add("present");
+    form.inert=true;
+    el("close").focus();
+  }else tell("Preview updated.");
+  preview();
+}
+function closePreview(){
+  el("viewer").classList.remove("present");
+  form.inert=false;
+  if(small.matches)document.querySelector("#viewer iframe")?.remove();
+  el("preview").focus({preventScroll:true});
+}
+el("close").onclick=closePreview;
+small.addEventListener("change",()=>{
+  if(form.inert)closePreview();
+  if(small.matches)document.querySelector("#viewer iframe")?.remove();
+  else preview();
+});
+el("preview").onclick=showPreview;
+form.oninput=e=>{if(e.target.matches("[data-field]"))tell("Your changes are ready to preview or save.")};
+el("remove").onclick=()=>{setPhoto("");tell("Your backup note will appear on its own.")};
+photo.onchange=async()=>{
+  const file=photo.files[0];
+  if(!file)return;
+  el("download").disabled=el("preview").disabled=true;
+  tell("Preparing the photo…");
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();
+    img.src=url;await img.decode();
+    const ratio=Math.min(1,1600/Math.max(img.naturalHeight,img.naturalWidth));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle="#fff5de";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    setPhoto(canvas.toDataURL("image/jpeg",.92));
+    document.querySelector("[data-field=photoDescription]").value="A favorite photo of us.";
+    tell("Photo ready. Preview it in the left star.");
+  }catch{tell("This photo couldn’t open. Try a JPEG, PNG or WebP. Your previous picture is still in place.");photo.value=""}
+  finally{URL.revokeObjectURL(url);el("download").disabled=el("preview").disabled=false}
+};
+el("load").onchange=async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+    const contents=await file.text();
+    const prefix="window.OUR_STORY = ";
+    const start=contents.indexOf(prefix);
+    const end=contents.indexOf(";\n  <"+"/script>",start);
+    if(start<0||end<0)throw new Error();
+    loadDetails(JSON.parse(contents.slice(start+prefix.length,end)));
+    preview();tell("Your saved copy is ready to edit.");
+  }catch{tell("Choose a Plaza de Bansud HTML file saved by this editor.")}
+  event.target.value="";
+};
+form.onsubmit=event=>{
+  event.preventDefault();
+  const blob=new Blob([game()],{type:"text/html;charset=utf-8"});
+  const link=document.createElement("a");
+  link.download="Plaza de Bansud 2027.html";
+  link.href=URL.createObjectURL(blob);
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  tell("Check Downloads for Plaza de Bansud 2027.html. Open it in a browser to play.");
+};
+loadDetails(example);preview();
+</script>
+</body>
+</html>
